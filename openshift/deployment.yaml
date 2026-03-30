@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: odf-filestorage-test
+  labels:
+    app: odf-filestorage-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: odf-filestorage-test
+  template:
+    metadata:
+      labels:
+        app: odf-filestorage-test
+    spec:
+      containers:
+        - name: app
+          image: odf-filestorage-test:latest
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          env:
+            - name: STORAGE_PATH
+              value: /data
+          volumeMounts:
+            - name: file-storage
+              mountPath: /data
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+      volumes:
+        - name: file-storage
+          persistentVolumeClaim:
+            claimName: odf-file-storage
