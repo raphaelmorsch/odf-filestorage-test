@@ -18,7 +18,7 @@ from flask import (
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "odf-filestorage-test-key")
 
-STORAGE_PATH = Path(os.environ.get("STORAGE_PATH", "/data"))
+STORAGE_PATH = Path(os.environ.get("STORAGE_PATH", "./data"))
 
 
 def get_storage_info():

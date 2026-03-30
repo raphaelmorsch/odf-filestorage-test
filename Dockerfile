@@ -7,7 +7,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-RUN mkdir -p /data && chown -R 1001:0 /data && chmod -R g=u /data
+RUN mkdir -p /data /app/data \
+    && chown -R 1001:0 /data /app/data \
+    && chmod -R g=u /data /app/data
 
 USER 1001
 
