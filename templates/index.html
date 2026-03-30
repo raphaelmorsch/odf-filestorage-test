@@ -87,7 +87,7 @@
     {% if storage %}
     <div class="card">
       <h2>Storage Usage</h2>
-      <div class="storage-bar"><div class="fill" style="width: {{ storage.percent_used }}%"></div></div>
+      <div class="storage-bar"><div class="fill" data-width="{{ storage.percent_used }}"></div></div>
       <div class="storage-stats">
         <span>{{ human_size(storage.used) }} used of {{ human_size(storage.total) }}</span>
         <span>{{ human_size(storage.free) }} free ({{ storage.percent_used }}% used)</span>
@@ -146,5 +146,10 @@
       {% endif %}
     </div>
   </div>
+  <script>
+    document.querySelectorAll('.fill[data-width]').forEach(function(el) {
+      el.style.width = el.dataset.width + '%';
+    });
+  </script>
 </body>
 </html>
